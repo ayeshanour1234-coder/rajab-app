@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مُتابع عبادات شهر رجب</title>
+<style>
+:root { --p: #0f766e; --pd: #115e59; --pl: #ccfbf1; --ac: #d97706; --bg: #f8fafc; --cb: #fff; --tx: #1e293b; --tm: #64748b; --bd: #e2e8f0; --ok: #10b981; --er: #ef4444; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+body { background: var(--bg); color: var(--tx); line-height: 1.6; padding: 16px; }
+.container { max-width: 900px; margin: 0 auto; }
+#login-screen { max-width: 440px; margin: 50px auto; background: var(--cb); padding: 30px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.05); text-align: center; border-top: 5px solid var(--p); }
+#login-screen h1 { color: var(--p); margin-bottom: 8px; font-size: 1.7rem; }
+#login-screen p { color: var(--tm); margin-bottom: 20px; font-size: 0.9rem; }
+input[type="text"] { width: 100%; padding: 12px; border: 2px solid var(--bd); border-radius: 8px; font-size: 1rem; outline: none; margin-bottom: 14px; }
+input[type="text"]:focus { border-color: var(--p); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border: none; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+.btn-p { background: var(--p); color: #fff; width: 100%; padding: 12px; font-size: 1rem; }
+.btn-p:hover { background: var(--pd); }
+.btn-o { background: transparent; border: 1.5px solid var(--bd); color: var(--tx); }
+.btn-o:hover { border-color: var(--p); color: var(--p); }
+.btn-d { background: #fee2e2; color: var(--er); }
+#app-screen { display: none; }
+header { background: var(--cb); padding: 18px; border-radius: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; border-right: 5px solid var(--p); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.scard { background: var(--cb); padding: 16px; border-radius: 12px; }
+.shead { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--tm); font-weight: 600; }
+.sval { font-size: 1.5rem; font-weight: 700; margin: 6px 0; }
+.pbar { width: 100%; height: 8px; background: var(--bd); border-radius: 99px; overflow: hidden; }
+.pfill { height: 100%; background: var(--p); width: 0%; transition: width 0.3s; }
+.grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+@media (min-width: 768px) { .grid { grid-template-columns: 1.3fr 1fr; } }
+.card { background: var(--cb); padding: 18px; border-radius: 12px; }
+.chead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--bd); gap: 8px; flex-wrap: wrap; }
+select { padding: 6px 10px; border-radius: 6px; border: 1.5px solid var(--p); background: var(--pl); color: var(--pd); font-weight: 600; }
+.hlist { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.hitem { display: flex; align-items: center; padding: 11px; border: 1px solid var(--bd); border-radius: 8px; cursor: pointer; }
+.hitem.done { background: #ecfdf5; border-color: var(--ok); text-decoration: line-through; color: var(--tm); }
+.hitem input { width: 18px; height: 18px; margin-left: 10px; accent-color: var(--p); }
+#toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1e293b; color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: 0.3s; }
+#toast.show { opacity: 1; }
+</style>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#146c53">
+  <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<div class="container">
+<div id="login-screen">
+<h1>🌙 مُتابع عبادات رجب</h1>
+<p>أدخل اسماً أو رمزاً خاصاً لفتح سجلّك المحفوظ في المتصفح</p>
+<input type="text" id="u-in" placeholder="اكتب اسمك أو رمزك الخاص...">
+<button type="button" class="btn btn-p" id="login-btn">الدخول إلى صفحتي</button>
+</div>
+<div id="app-screen">
+<header>
+<div><h2 style="color:var(--p)">أهلاً، <span id="u-disp" style="color:var(--ac)"></span></h2><small style="color:var(--tm)">اللهم بارك لنا في رجب</small></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" class="btn btn-o" id="exp-btn">💾 نسخ احتياطي</button>
+<button type="button" class="btn btn-o" id="imp-btn">📂 استعادة</button>
+<input type="file" id="imp-file" accept=".json" style="display:none">
+<button type="button" class="btn btn-d" id="out-btn">🚪 خروج</button>
+  <button class="btn" id="installBtn" style="display:none; background:#146c53; color:#fff;">📲 تثبيت التطبيق</button>
+</div>
+</header>
+<div class="stats">
+<div class="scard"><div class="shead"><span>إنجاز اليوم</span><span id="d-pct">0%</span></div><div class="sval" id="d-cnt">0 / 11</div><div class="pbar"><div class="pfill" id="d-bar"></div></div></div>
+<div class="scard"><div class="shead"><span>إنجاز الأسبوع</span><span id="w-pct">0%</span></div><div class="sval" id="w-cnt">0 / 6</div><div class="pbar"><div class="pfill" id="w-bar" style="background:var(--ac)"></div></div></div>
+<div class="scard"><div class="shead"><span>الإنجاز الشهري</span><span id="m-pct">0%</span></div><div class="sval" id="m-cnt">0 / 354</div><div class="pbar"><div class="pfill" id="m-bar" style="background:var(--ok)"></div></div></div>
+</div>
+<div class="grid">
+<div class="card">
+<div class="chead"><strong style="color:var(--pd)">📅 العبادات اليومية (11)</strong><select id="d-sel"></select></div>
+<ul class="hlist" id="d-list"></ul>
+<div style="margin-top:12px"><input type="text" id="dhikr-in" placeholder="اكتب الذكر المختار لليوم (١٠٠ مرة)..." style="margin-bottom:0;font-size:0.85rem"></div>
+</div>
+<div class="card">
+<div class="chead"><strong style="color:var(--pd)">🗓️ العبادات الأسبوعية (6)</strong>
+<select id="w-sel">
+<option value="1">الأسبوع 1 (1-7 رجب)</option>
+<option value="2">الأسبوع 2 (8-14 رجب)</option>
+<option value="3">الأسبوع 3 (15-21 رجب)</option>
+<option value="4">الأسبوع 4 (22-30 رجب)</option>
+</select></div>
+<ul class="hlist" id="w-list"></ul>
+</div>
+</div>
+</div>
+</div>
+<div id="toast"></div>
+<script>
+const D_HABITS = ["الصلاة في أول وقتها مع تركيز","سنن الرواتب","أذكار الصباح والمساء","ورد قرآن بتأمل","قيام ليل ركعتين","الوتر","الدعاء","ذكر ١٠٠ مرة (حسب اختيار الشخص)","حفظ اللسان وغض البصر","صلاة الضحى","بر الوالدين (سرعة استجابة ندائهم وطلباتهم)"];
+const W_HABITS = ["صلة الرحم","صدقة بما تيسر","قراءة سورة الكهف يوم الجمعة","صيام الاثنين والخميس (تطوعاً أو قضاءً)","درس عن فقه الصيام","إدخال سرور في قلب مسلم (كلمة طيبة، تبسم، خدمة)"];
+let user = null, data = { d: {}, w: {}, n: {} };
+const dSel = document.getElementById('d-sel'), wSel = document.getElementById('w-sel');
+for (let i = 1; i <= 30; i++) { let o = document.createElement('option'); o.value = i; o.textContent = "اليوم " + i + " رجب"; dSel.appendChild(o); }
+function toast(m) { let t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2500); }
+function save() { if (user) localStorage.setItem('rjb_' + user.toLowerCase(), JSON.stringify(data)); }
+function login() {
+let v = document.getElementById('u-in').value.trim();
+if (!v) return toast('أدخل اسماً أو رمزاً');
+user = v; localStorage.setItem('rjb_act', user);
+let raw = localStorage.getItem('rjb_' + user.toLowerCase());
+data = raw ? JSON.parse(raw) : { d: {}, w: {}, n: {} };
+if (!data.d) data.d = {}; if (!data.w) data.w = {}; if (!data.n) data.n = {};
+document.getElementById('u-disp').textContent = user;
+document.getElementById('login-screen').style.display = 'none';
+document.getElementById('app-screen').style.display = 'block';
+render();
+}
+function render() {
+let day = dSel.value, wk = wSel.value;
+let dl = document.getElementById('d-list'); dl.innerHTML = '';
+let dArr = data.d.hasOwnProperty(day) ? data.d.valueOf()[day] : new Array();
+D_HABITS.forEach((h, i) => {
+let ok = dArr.indexOf(i) > -1, li = document.createElement('li');
+li.className = ok ? 'hitem done' : 'hitem';
+li.innerHTML = '<input type="checkbox" ' + (ok ? 'checked' : '') + '><span>' + h + '</span>';
+li.onclick = () => {
+let pos = dArr.indexOf(i);
+if (pos === -1) dArr.push(i); else dArr.splice(pos, 1);
+data.d[day] = dArr; save(); render();
+};
+dl.appendChild(li);
+});
+document.getElementById('dhikr-in').value = data.n[day] || '';
+let wl = document.getElementById('w-list'); wl.innerHTML = '';
+let wArr = data.w.hasOwnProperty(wk) ? data.w.valueOf()[wk] : new Array();
+W_HABITS.forEach((h, i) => {
+let ok = wArr.indexOf(i) > -1, li = document.createElement('li');
+li.className = ok ? 'hitem done' : 'hitem';
+li.innerHTML = '<input type="checkbox" ' + (ok ? 'checked' : '') + '><span>' + h + '</span>';
+li.onclick = () => {
+let pos = wArr.indexOf(i);
+if (pos === -1) wArr.push(i); else wArr.splice(pos, 1);
+data.w[wk] = wArr; save(); render();
+};
+wl.appendChild(li);
+});
+let dp = Math.round((dArr.length / 11) * 100);
+document.getElementById('d-cnt').textContent = dArr.length + ' / 11';
+document.getElementById('d-pct').textContent = dp + '%';
+document.getElementById('d-bar').style.width = dp + '%';
+let wp = Math.round((wArr.length / 6) * 100);
+document.getElementById('w-cnt').textContent = wArr.length + ' / 6';
+document.getElementById('w-pct').textContent = wp + '%';
+document.getElementById('w-bar').style.width = wp + '%';
+let tot = 0;
+Object.values(data.d).forEach(a => tot += a.length);
+Object.values(data.w).forEach(a => tot += a.length);
+let mp = Math.round((tot / 354) * 100);
+document.getElementById('m-cnt').textContent = tot + ' / 354';
+document.getElementById('m-pct').textContent = mp + '%';
+document.getElementById('m-bar').style.width = mp + '%';
+}
+document.getElementById('login-btn').onclick = login;
+document.getElementById('u-in').onkeypress = e => { if (e.key === 'Enter') login(); };
+document.getElementById('out-btn').onclick = () => { localStorage.removeItem('rjb_act'); location.reload(); };
+dSel.onchange = render; wSel.onchange = render;
+document.getElementById('dhikr-in').onchange = e => { data.n[dSel.value] = e.target.value; save(); toast('تم حفظ الذكر'); };
+document.getElementById('exp-btn').onclick = () => {
+let a = document.createElement('a');
+a.href = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify({ u: user, data: data }));
+a.download = 'rajab_' + user + '.json'; a.click(); toast('تم تنزيل النسخة الاحتياطية');
+};
+document.getElementById('imp-btn').onclick = () => document.getElementById('imp-file').click();
+document.getElementById('imp-file').onchange = e => {
+let f = e.target.files.item(0); if (!f) return;
+let r = new FileReader();
+r.onload = ev => {
+try {
+let j = JSON.parse(ev.target.result);
+if (j && j.data) { data = j.data; save(); render(); toast('تمت الاستعادة بنجاح'); }
+} catch (err) { alert('ملف غير صالح'); }
+};
+r.readAsText(f);
+};
+window.onload = () => { let s = localStorage.getItem('rjb_act'); if (s) { document.getElementById('u-in').value = s; login(); } };
+</script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = 'inline-flex';
+    });
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') installBtn.style.display = 'none';
+      deferredPrompt = null;
+    });
+  </script>
+</body>
+</html>
