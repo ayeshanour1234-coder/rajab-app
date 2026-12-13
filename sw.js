@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rajab-app-v1';
+const CACHE_NAME = 'rajab-app-v2';
 const ASSETS = [
   './',
   './index.html',
