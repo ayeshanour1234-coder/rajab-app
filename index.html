@@ -1,200 +1,198 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مُتابع عبادات شهر رجب</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>متابع عبادات شهر رجب</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#146c53"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root { --p: #0f766e; --pd: #115e59; --pl: #ccfbf1; --ac: #d97706; --bg: #f8fafc; --cb: #fff; --tx: #1e293b; --tm: #64748b; --bd: #e2e8f0; --ok: #10b981; --er: #ef4444; }
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-body { background: var(--bg); color: var(--tx); line-height: 1.6; padding: 16px; }
-.container { max-width: 900px; margin: 0 auto; }
-#login-screen { max-width: 440px; margin: 50px auto; background: var(--cb); padding: 30px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.05); text-align: center; border-top: 5px solid var(--p); }
-#login-screen h1 { color: var(--p); margin-bottom: 8px; font-size: 1.7rem; }
-#login-screen p { color: var(--tm); margin-bottom: 20px; font-size: 0.9rem; }
-input[type="text"] { width: 100%; padding: 12px; border: 2px solid var(--bd); border-radius: 8px; font-size: 1rem; outline: none; margin-bottom: 14px; }
-input[type="text"]:focus { border-color: var(--p); }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border: none; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
-.btn-p { background: var(--p); color: #fff; width: 100%; padding: 12px; font-size: 1rem; }
-.btn-p:hover { background: var(--pd); }
-.btn-o { background: transparent; border: 1.5px solid var(--bd); color: var(--tx); }
-.btn-o:hover { border-color: var(--p); color: var(--p); }
-.btn-d { background: #fee2e2; color: var(--er); }
-#app-screen { display: none; }
-header { background: var(--cb); padding: 18px; border-radius: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; border-right: 5px solid var(--p); }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px; }
-.scard { background: var(--cb); padding: 16px; border-radius: 12px; }
-.shead { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--tm); font-weight: 600; }
-.sval { font-size: 1.5rem; font-weight: 700; margin: 6px 0; }
-.pbar { width: 100%; height: 8px; background: var(--bd); border-radius: 99px; overflow: hidden; }
-.pfill { height: 100%; background: var(--p); width: 0%; transition: width 0.3s; }
-.grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
-@media (min-width: 768px) { .grid { grid-template-columns: 1.3fr 1fr; } }
-.card { background: var(--cb); padding: 18px; border-radius: 12px; }
-.chead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--bd); gap: 8px; flex-wrap: wrap; }
-select { padding: 6px 10px; border-radius: 6px; border: 1.5px solid var(--p); background: var(--pl); color: var(--pd); font-weight: 600; }
-.hlist { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-.hitem { display: flex; align-items: center; padding: 11px; border: 1px solid var(--bd); border-radius: 8px; cursor: pointer; }
-.hitem.done { background: #ecfdf5; border-color: var(--ok); text-decoration: line-through; color: var(--tm); }
-.hitem input { width: 18px; height: 18px; margin-left: 10px; accent-color: var(--p); }
-#toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1e293b; color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: 0.3s; }
-#toast.show { opacity: 1; }
+:root{--p:#146c53;--ps:#e6f4ef;--a:#d9822b;--bg:#f3f6f8;--c:#fff;--b:#e2e8f0;--t:#1e293b;--m:#64748b;--db:#fee2e2;--dt:#dc2626}
+body.dark{--p:#2bb686;--ps:rgba(43,182,134,.16);--a:#f59e0b;--bg:#0f172a;--c:#1e293b;--b:#334155;--t:#f1f5f9;--m:#94a3b8;--db:rgba(220,38,38,.2);--dt:#fca5a5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--t);margin:0;padding:12px 12px 85px;transition:.2s}
+.wrap{max-width:960px;margin:auto}
+.box{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:14px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+h1{margin:0;font-size:1.2rem;color:var(--p)} h1 span{color:var(--a)}
+.sub{margin:3px 0 0;font-size:.82rem;color:var(--m)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.btn{padding:7px 11px;border-radius:9px;border:1px solid var(--b);background:var(--bg);color:var(--t);font:600 .83rem inherit;cursor:pointer}
+.btn-p{background:var(--p);color:#fff;border:none}
+.btn-d{background:var(--db);color:var(--dt);border:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin-bottom:12px}
+.sc{background:var(--c);border:1px solid var(--b);border-radius:13px;padding:11px}
+.sh{display:flex;justify-content:space-between;font-size:.8rem;color:var(--m);margin-bottom:5px}
+.sn{font-size:1.25rem;font-weight:800;text-align:center;margin-bottom:6px;direction:ltr}
+.stk{background:linear-gradient(135deg,var(--p),#0d4a39);color:#fff;border:none}
+.stk .sh{color:rgba(255,255,255,.85)}
+.bar{height:6px;background:var(--b);border-radius:9px;overflow:hidden}
+.fill{height:100%;background:var(--p);width:0%;transition:.3s}
+.hgrid{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin-top:8px}
+@media(max-width:520px){.hgrid{grid-template-columns:repeat(10,1fr)}}
+.hc{aspect-ratio:1;border-radius:6px;background:var(--bg);border:1px solid var(--b);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--m);cursor:pointer}
+.hc.act{outline:2px solid var(--a);outline-offset:1px}
+.l1{background:rgba(20,108,83,.25);color:var(--t);border:none}
+.l2{background:rgba(20,108,83,.55);color:#fff;border:none}
+.l3{background:var(--p);color:#fff;border:none}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.pt{font-size:1rem;font-weight:800;color:var(--p);margin:0}
+select{padding:6px 10px;border-radius:8px;border:1px solid var(--p);background:var(--ps);color:var(--p);font:700 .85rem inherit}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:9px}
+.tc{display:flex;flex-direction:column;justify-content:space-between;padding:11px;min-height:74px;border:1.5px solid var(--b);border-radius:11px;background:var(--bg);cursor:pointer;user-select:none;transition:.15s}
+.tc:active{transform:scale(.97)}
+.tc.chk{background:var(--ps);border-color:var(--p);color:var(--p)}
+.tct{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font-size:.75rem}
+.chk-b{width:19px;height:19px;border-radius:5px;border:2px solid var(--m);display:flex;align-items:center;justify-content:center;color:#fff}
+.tc.chk .chk-b{background:var(--p);border-color:var(--p)}
+.tt{font-size:.86rem;font-weight:600;line-height:1.35}
+.fab{position:fixed;bottom:16px;left:16px;background:linear-gradient(135deg,var(--a),#b45309);color:#fff;border:none;border-radius:99px;padding:11px 18px;font:800 .9rem inherit;box-shadow:0 5px 18px rgba(217,130,43,.4);cursor:pointer;z-index:99}
+.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:199;align-items:center;justify-content:center;padding:15px}
+.mbox{background:var(--c);border:1px solid var(--b);border-radius:18px;padding:20px;width:100%;max-width:340px;text-align:center}
+.tcir{width:140px;height:140px;border-radius:50%;background:var(--p);color:#fff;margin:14px auto;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:2.3rem;font-weight:800;cursor:pointer;user-select:none}
+.tcir:active{transform:scale(.94)}
 </style>
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#146c53">
-  <link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
-<div class="container">
-<div id="login-screen">
-<h1>🌙 مُتابع عبادات رجب</h1>
-<p>أدخل اسماً أو رمزاً خاصاً لفتح سجلّك المحفوظ في المتصفح</p>
-<input type="text" id="u-in" placeholder="اكتب اسمك أو رمزك الخاص...">
-<button type="button" class="btn btn-p" id="login-btn">الدخول إلى صفحتي</button>
+<div id="loginBox" class="mbox" style="display:none;margin:60px auto">
+  <h2 style="color:var(--p);margin-top:0">🌙 متابع رجب</h2>
+  <input id="uIn" placeholder="أدخل اسمك" style="width:100%;padding:10px;margin:10px 0;border-radius:8px;border:1px solid var(--b);background:var(--bg);color:var(--t);font:inherit">
+  <button class="btn btn-p" style="width:100%" onclick="login()">دخول</button>
 </div>
-<div id="app-screen">
-<header>
-<div><h2 style="color:var(--p)">أهلاً، <span id="u-disp" style="color:var(--ac)"></span></h2><small style="color:var(--tm)">اللهم بارك لنا في رجب</small></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap">
-<button type="button" class="btn btn-o" id="exp-btn">💾 نسخ احتياطي</button>
-<button type="button" class="btn btn-o" id="imp-btn">📂 استعادة</button>
-<input type="file" id="imp-file" accept=".json" style="display:none">
-<button type="button" class="btn btn-d" id="out-btn">🚪 خروج</button>
-  <button class="btn" id="installBtn" style="display:none; background:#146c53; color:#fff;">📲 تثبيت التطبيق</button>
+
+<div class="wrap" id="app" style="display:none">
+  <div class="box top">
+    <div><h1>أهلاً، <span id="dUser"></span></h1><p class="sub">اللهم بارك لنا في رجب وشعبان وبلغنا رمضان</p></div>
+    <div class="acts">
+      <button class="btn btn-p" id="installBtn" style="display:none">📲 تثبيت</button>
+      <button class="btn" id="tBtn" onclick="toggleTheme()">🌙 ليلي</button>
+      <button class="btn" onclick="expB()">💾 نسخ</button>
+      <button class="btn" onclick="document.getElementById('impF').click()">📂 استعادة</button>
+      <input type="file" id="impF" accept=".json" style="display:none" onchange="impB(event)">
+      <button class="btn btn-d" onclick="logout()">🚪 خروج</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="sc stk"><div class="sh"><span>سلسلة الالتزام</span><span>🔥</span></div><div class="sn" id="stkN">0 أيام</div><div style="font-size:.72rem;text-align:center;opacity:.85">أيام متتالية +70%</div></div>
+    <div class="sc"><div class="sh"><span>إنجاز اليوم</span><span id="dPct">0%</span></div><div class="sn" id="dCnt">0 / 11</div><div class="bar"><div class="fill" id="dBar"></div></div></div>
+    <div class="sc"><div class="sh"><span>إنجاز الأسبوع</span><span id="wPct">0%</span></div><div class="sn" id="wCnt">0 / 6</div><div class="bar"><div class="fill" id="wBar"></div></div></div>
+    <div class="sc"><div class="sh"><span>الإنجاز الشهري</span><span id="mPct">0%</span></div><div class="sn" id="mCnt">0 / 354</div><div class="bar"><div class="fill" id="mBar"></div></div></div>
+  </div>
+
+  <div class="box">
+    <div style="font-size:.85rem;font-weight:700;color:var(--m)">📊 خريطة إنجاز الشهر (اضغط على أي يوم للانتقال إليه)</div>
+    <div class="hgrid" id="hGrid"></div>
+  </div>
+
+  <div class="box">
+    <div class="ph">
+      <h2 class="pt">📅 العبادات اليومية (11)</h2>
+      <div style="display:flex;gap:5px">
+        <button class="btn" onclick="cDay(-1)">◀</button>
+        <select id="dSel" onchange="render()"></select>
+        <button class="btn" onclick="cDay(1)">▶</button>
+      </div>
+    </div>
+    <div class="tgrid" id="dGrid"></div>
+  </div>
+
+  <div class="box">
+    <div class="ph">
+      <h2 class="pt">🗓️ العبادات الأسبوعية (6)</h2>
+      <select id="wSel" onchange="render()">
+        <option value="1">الأسبوع 1 (1-7 رجب)</option>
+        <option value="2">الأسبوع 2 (8-14 رجب)</option>
+        <option value="3">الأسبوع 3 (15-21 رجب)</option>
+        <option value="4">الأسبوع 4 (22-30 رجب)</option>
+      </select>
+    </div>
+    <div class="tgrid" id="wGrid"></div>
+  </div>
 </div>
-</header>
-<div class="stats">
-<div class="scard"><div class="shead"><span>إنجاز اليوم</span><span id="d-pct">0%</span></div><div class="sval" id="d-cnt">0 / 11</div><div class="pbar"><div class="pfill" id="d-bar"></div></div></div>
-<div class="scard"><div class="shead"><span>إنجاز الأسبوع</span><span id="w-pct">0%</span></div><div class="sval" id="w-cnt">0 / 6</div><div class="pbar"><div class="pfill" id="w-bar" style="background:var(--ac)"></div></div></div>
-<div class="scard"><div class="shead"><span>الإنجاز الشهري</span><span id="m-pct">0%</span></div><div class="sval" id="m-cnt">0 / 354</div><div class="pbar"><div class="pfill" id="m-bar" style="background:var(--ok)"></div></div></div>
+<button class="fab" onclick="document.getElementById('tMod').style.display='flex'">📿 السبحة الذكية</button>
+<div class="mod" id="tMod" onclick="if(event.target===this)this.style.display='none'">
+  <div class="mbox">
+    <h3 style="margin:0 0 10px;color:var(--p)">📿 السبحة الإلكترونية</h3>
+    <select id="tTarg" style="width:100%;margin-bottom:6px" onchange="rstT()">
+      <option value="6">الاستغفار (100 مرة)</option>
+      <option value="7">الصلاة على النبي ﷺ (100 مرة)</option>
+      <option value="free">تسبيح حر مفتوح</option>
+    </select>
+    <div style="font-size:.76rem;color:var(--m)">عند إتمام 100 سيُعلّم تلقائياً على عبادة اليوم</div>
+    <div class="tcir" onclick="incT()"><span id="tNum">0</span><span style="font-size:.8rem;font-weight:400">اضغط للعدّ</span></div>
+    <div style="display:flex;gap:8px;justify-content:center">
+      <button class="btn" onclick="rstT()">🔄 تصفير</button>
+      <button class="btn btn-d" onclick="document.getElementById('tMod').style.display='none'">إغلاق</button>
+    </div>
+  </div>
 </div>
-<div class="grid">
-<div class="card">
-<div class="chead"><strong style="color:var(--pd)">📅 العبادات اليومية (11)</strong><select id="d-sel"></select></div>
-<ul class="hlist" id="d-list"></ul>
-<div style="margin-top:12px"><input type="text" id="dhikr-in" placeholder="اكتب الذكر المختار لليوم (١٠٠ مرة)..." style="margin-bottom:0;font-size:0.85rem"></div>
-</div>
-<div class="card">
-<div class="chead"><strong style="color:var(--pd)">🗓️ العبادات الأسبوعية (6)</strong>
-<select id="w-sel">
-<option value="1">الأسبوع 1 (1-7 رجب)</option>
-<option value="2">الأسبوع 2 (8-14 رجب)</option>
-<option value="3">الأسبوع 3 (15-21 رجب)</option>
-<option value="4">الأسبوع 4 (22-30 رجب)</option>
-</select></div>
-<ul class="hlist" id="w-list"></ul>
-</div>
-</div>
-</div>
-</div>
-<div id="toast"></div>
 <script>
-const D_HABITS = ["الصلاة في أول وقتها مع تركيز","سنن الرواتب","أذكار الصباح والمساء","ورد قرآن بتأمل","قيام ليل ركعتين","الوتر","الدعاء","ذكر ١٠٠ مرة (حسب اختيار الشخص)","حفظ اللسان وغض البصر","صلاة الضحى","بر الوالدين (سرعة استجابة ندائهم وطلباتهم)"];
-const W_HABITS = ["صلة الرحم","صدقة بما تيسر","قراءة سورة الكهف يوم الجمعة","صيام الاثنين والخميس (تطوعاً أو قضاءً)","درس عن فقه الصيام","إدخال سرور في قلب مسلم (كلمة طيبة، تبسم، خدمة)"];
-let user = null, data = { d: {}, w: {}, n: {} };
-const dSel = document.getElementById('d-sel'), wSel = document.getElementById('w-sel');
-for (let i = 1; i <= 30; i++) { let o = document.createElement('option'); o.value = i; o.textContent = "اليوم " + i + " رجب"; dSel.appendChild(o); }
-function toast(m) { let t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2500); }
-function save() { if (user) localStorage.setItem('rjb_' + user.toLowerCase(), JSON.stringify(data)); }
-function login() {
-let v = document.getElementById('u-in').value.trim();
-if (!v) return toast('أدخل اسماً أو رمزاً');
-user = v; localStorage.setItem('rjb_act', user);
-let raw = localStorage.getItem('rjb_' + user.toLowerCase());
-data = raw ? JSON.parse(raw) : { d: {}, w: {}, n: {} };
-if (!data.d) data.d = {}; if (!data.w) data.w = {}; if (!data.n) data.n = {};
-document.getElementById('u-disp').textContent = user;
-document.getElementById('login-screen').style.display = 'none';
-document.getElementById('app-screen').style.display = 'block';
-render();
+const dT=["الصلاة في أول وقتها مع تركيز","سنن الرواتب","أذكار الصباح والمساء","ورد قرآن بتأمل","قيام ليل ركعتين","الوتر","الاستغفار (100 مرة)","الصلاة على النبي ﷺ (100 مرة)","الدعاء قبل النوم","حفظ اللسان وتجنب الغيبة","بر الوالدين أو إدخال سرور على مسلم"];
+const wT=["صلة الرحم","صدقة بما تيسر","قراءة سورة الكهف يوم الجمعة","صيام الاثنين والخميس (تطوعاً أو قضاءً)","درس عن فقه الصيام","محاسبة النفس وتجنب الغيبة وتجديد النية"];
+const KEY="rajab_tracker_pro";
+let st=JSON.parse(localStorage.getItem(KEY))||{user:"Ayish0331",daily:{},weekly:{}},tCnt=0;
+
+function init(){
+  if(localStorage.getItem("r_dark")==="1"){document.body.classList.add("dark");document.getElementById("tBtn").textContent="☀️ نهاري";}
+  const s=document.getElementById("dSel");
+  for(let i=1;i<=30;i++){let o=document.createElement("option");o.value=i;o.textContent="اليوم "+i+" رجب";s.appendChild(o);}
+  if(!st.user){document.getElementById("loginBox").style.display="block";}
+  else{document.getElementById("app").style.display="block";document.getElementById("dUser").textContent=st.user;render();}
 }
-function render() {
-let day = dSel.value, wk = wSel.value;
-let dl = document.getElementById('d-list'); dl.innerHTML = '';
-let dArr = data.d.hasOwnProperty(day) ? data.d.valueOf()[day] : new Array();
-D_HABITS.forEach((h, i) => {
-let ok = dArr.indexOf(i) > -1, li = document.createElement('li');
-li.className = ok ? 'hitem done' : 'hitem';
-li.innerHTML = '<input type="checkbox" ' + (ok ? 'checked' : '') + '><span>' + h + '</span>';
-li.onclick = () => {
-let pos = dArr.indexOf(i);
-if (pos === -1) dArr.push(i); else dArr.splice(pos, 1);
-data.d[day] = dArr; save(); render();
-};
-dl.appendChild(li);
-});
-document.getElementById('dhikr-in').value = data.n[day] || '';
-let wl = document.getElementById('w-list'); wl.innerHTML = '';
-let wArr = data.w.hasOwnProperty(wk) ? data.w.valueOf()[wk] : new Array();
-W_HABITS.forEach((h, i) => {
-let ok = wArr.indexOf(i) > -1, li = document.createElement('li');
-li.className = ok ? 'hitem done' : 'hitem';
-li.innerHTML = '<input type="checkbox" ' + (ok ? 'checked' : '') + '><span>' + h + '</span>';
-li.onclick = () => {
-let pos = wArr.indexOf(i);
-if (pos === -1) wArr.push(i); else wArr.splice(pos, 1);
-data.w[wk] = wArr; save(); render();
-};
-wl.appendChild(li);
-});
-let dp = Math.round((dArr.length / 11) * 100);
-document.getElementById('d-cnt').textContent = dArr.length + ' / 11';
-document.getElementById('d-pct').textContent = dp + '%';
-document.getElementById('d-bar').style.width = dp + '%';
-let wp = Math.round((wArr.length / 6) * 100);
-document.getElementById('w-cnt').textContent = wArr.length + ' / 6';
-document.getElementById('w-pct').textContent = wp + '%';
-document.getElementById('w-bar').style.width = wp + '%';
-let tot = 0;
-Object.values(data.d).forEach(a => tot += a.length);
-Object.values(data.w).forEach(a => tot += a.length);
-let mp = Math.round((tot / 354) * 100);
-document.getElementById('m-cnt').textContent = tot + ' / 354';
-document.getElementById('m-pct').textContent = mp + '%';
-document.getElementById('m-bar').style.width = mp + '%';
+function toggleTheme(){let d=document.body.classList.toggle("dark");localStorage.setItem("r_dark",d?"1":"0");document.getElementById("tBtn").textContent=d?"☀️ نهاري":"🌙 ليلي";}
+function login(){let n=document.getElementById("uIn").value.trim();if(n){st.user=n;save();location.reload();}}
+function logout(){if(confirm("تسجيل الخروج؟")){st.user="";save();location.reload();}}
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+function cDay(x){let s=document.getElementById("dSel"),v=+s.value+x;if(v>=1&&v<=30){s.value=v;render();}}
+function togD(d,i){if(!st.daily[d])st.daily[d]={};st.daily[d][i]=!st.daily[d][i];if(navigator.vibrate)navigator.vibrate(25);save();render();}
+function togW(w,i){if(!st.weekly[w])st.weekly[w]={};st.weekly[w][i]=!st.weekly[w][i];if(navigator.vibrate)navigator.vibrate(25);save();render();}
+
+function render(){
+  const d=+document.getElementById("dSel").value,w=document.getElementById("wSel").value,dg=document.getElementById("dGrid"),wg=document.getElementById("wGrid");
+  dg.innerHTML="";wg.innerHTML="";let dd=0,wd=0;
+  dT.forEach((t,i)=>{
+    let c=!!(st.daily[d]&&st.daily[d][i]);if(c)dd++;
+    let div=document.createElement("div");div.className="tc"+(c?" chk":"");div.onclick=()=>togD(d,i);
+    div.innerHTML='<div class="tct"><span style="opacity:.6">#'+(i+1)+'</span><div class="chk-b">'+(c?"✔":"")+'</div></div><div class="tt">'+t+'</div>';
+    dg.appendChild(div);
+  });
+  wT.forEach((t,i)=>{
+    let c=!!(st.weekly[w]&&st.weekly[w][i]);if(c)wd++;
+    let div=document.createElement("div");div.className="tc"+(c?" chk":"");div.onclick=()=>togW(w,i);
+    div.innerHTML='<div class="tct"><span style="opacity:.6">أسبوعي</span><div class="chk-b">'+(c?"✔":"")+'</div></div><div class="tt">'+t+'</div>';
+    wg.appendChild(div);
+  });
+  let dp=Math.round(dd/dT.length*100);document.getElementById("dCnt").textContent=dd+" / "+dT.length;document.getElementById("dPct").textContent=dp+"%";document.getElementById("dBar").style.width=dp+"%";
+  let wp=Math.round(wd/wT.length*100);document.getElementById("wCnt").textContent=wd+" / "+wT.length;document.getElementById("wPct").textContent=wp+"%";document.getElementById("wBar").style.width=wp+"%";
+  let tot=0,cs=0,ms=0,hg=document.getElementById("hGrid");hg.innerHTML="";
+  for(let x=1;x<=30;x++){
+    let cnt=Object.values(st.daily[x]||{}).filter(Boolean).length;tot+=cnt;let p=cnt/dT.length*100;
+    if(p>=70){cs++;if(cs>ms)ms=cs;}else{cs=0;}
+    let cl="hc"+(x===d?" act":"")+(p>=80?" l3":p>=45?" l2":p>0?" l1":"");
+    let cell=document.createElement("div");cell.className=cl;cell.textContent=x;
+    cell.onclick=()=>{document.getElementById("dSel").value=x;render();};
+    hg.appendChild(cell);
+  }
+  Object.values(st.weekly).forEach(o=>{tot+=Object.values(o).filter(Boolean).length;});
+  document.getElementById("stkN").textContent=ms+" "+(ms===1?"يوم":"أيام");
+  let mp=Math.round(tot/354*100);document.getElementById("mCnt").textContent=tot+" / 354";document.getElementById("mPct").textContent=mp+"%";document.getElementById("mBar").style.width=mp+"%";
 }
-document.getElementById('login-btn').onclick = login;
-document.getElementById('u-in').onkeypress = e => { if (e.key === 'Enter') login(); };
-document.getElementById('out-btn').onclick = () => { localStorage.removeItem('rjb_act'); location.reload(); };
-dSel.onchange = render; wSel.onchange = render;
-document.getElementById('dhikr-in').onchange = e => { data.n[dSel.value] = e.target.value; save(); toast('تم حفظ الذكر'); };
-document.getElementById('exp-btn').onclick = () => {
-let a = document.createElement('a');
-a.href = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify({ u: user, data: data }));
-a.download = 'rajab_' + user + '.json'; a.click(); toast('تم تنزيل النسخة الاحتياطية');
-};
-document.getElementById('imp-btn').onclick = () => document.getElementById('imp-file').click();
-document.getElementById('imp-file').onchange = e => {
-let f = e.target.files.item(0); if (!f) return;
-let r = new FileReader();
-r.onload = ev => {
-try {
-let j = JSON.parse(ev.target.result);
-if (j && j.data) { data = j.data; save(); render(); toast('تمت الاستعادة بنجاح'); }
-} catch (err) { alert('ملف غير صالح'); }
-};
-r.readAsText(f);
-};
-window.onload = () => { let s = localStorage.getItem('rjb_act'); if (s) { document.getElementById('u-in').value = s; login(); } };
+function rstT(){tCnt=0;document.getElementById("tNum").textContent="0";}
+function incT(){
+  tCnt++;document.getElementById("tNum").textContent=tCnt;if(navigator.vibrate)navigator.vibrate(20);
+  let tg=document.getElementById("tTarg").value;
+  if(tCnt===100&&tg!=="free"){
+    let d=+document.getElementById("dSel").value;if(!st.daily[d])st.daily[d]={};st.daily[d][+tg]=true;save();render();
+    if(navigator.vibrate)navigator.vibrate([100,50,100]);
+    setTimeout(()=>alert("ما شاء الله! أتممت 100 وتم تسجيل العبادة تلقائياً ✔"),100);
+  }
+}
+function expB(){let a=document.createElement("a");a.href="data:text/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(st));a.download="rajab_"+st.user+".json";a.click();}
+function impB(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=ev=>{try{let j=JSON.parse(ev.target.result);if(j.daily&&j.weekly){st=j;save();location.reload();}}catch{alert("ملف غير صالح");}};r.readAsText(f);}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js");}
+let dp;const ib=document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;ib.style.display="inline-flex";});
+ib.addEventListener("click",async()=>{if(!dp)return;dp.prompt();if((await dp.userChoice).outcome==="accepted")ib.style.display="none";dp=null;});
+init();
 </script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js');
-    }
-    let deferredPrompt;
-    const installBtn = document.getElementById('installBtn');
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      installBtn.style.display = 'inline-flex';
-    });
-    installBtn.addEventListener('click', async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === 'accepted') installBtn.style.display = 'none';
-      deferredPrompt = null;
-    });
-  </script>
 </body>
 </html>
